@@ -1,0 +1,156 @@
+\section{Results}
+
+\begin{frame}{Result 1: rebuilding the activations}
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_reconstruction.pdf}
+\small
+\begin{itemize}
+  \item Left: \textbf{below zero means the SAE is better}
+  \item BSF has no clear win on any low-dimensional set
+  \item Right: the gap is largest when few blocks can be active
+\end{itemize}
+\take{Blocks do not rebuild activations better than single directions.}
+\end{frame}
+\note{The right panel is an exploratory check on validation data.}
+
+\begin{frame}{Rebuilding: the numbers}
+\small
+\begin{columns}[T]
+\begin{column}{0.43\textwidth}
+\textbf{\alert{Compared with PCA}}\\[4pt]
+\setlength{\tabcolsep}{3pt}%
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Set} & \textbf{BSF gain in FVE} \\
+\midrule
+Geography & $+.333$ \\
+Years & $+.310$ \\
+Days & $+.106$ \\
+Colors & $+.021$ \\
+Temperature & $+.002$ \\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.53\textwidth}
+\textbf{\alert{Compared with the SAE (base models)}}
+\begin{itemize}
+  \item SAE wins on Years, Colors and Geography
+  \item Three sets tie
+  \item BSF wins only on the two control sets ($+.010$ to $+.016$)
+  \item A dense (non-sparse) autoencoder is far higher on Geography: .888
+\end{itemize}
+\end{column}
+\end{columns}
+\take{BSF handles curved sets better than linear PCA, but not better than the SAE.}
+\end{frame}
+\note{Part of the gain over PCA is simply because BSF can model curves.}
+
+\begin{frame}{Could a better setup help BSF?}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
+\toprule
+\textbf{Change tried} & \textbf{What it means} & \textbf{BSF against the SAE} \\
+\midrule
+PCA start (both) & Start from top principal directions & Same verdict as before \\
+Better encoders (both) & Untied encoder and matching pursuit & 0 wins, 4 ties, 4 losses \\
+Local BSF & One centre per block & 0 wins, 6 losses \\
+Adaptive BSF & Block sizes 1, 2 and 4 & 1 win, 3 losses \\
+More active blocks & Larger budget & Gap shrinks; no lead above .002 \\
+\bottomrule
+\end{tabular}
+\vspace{8pt}
+\small
+\begin{itemize}
+  \item One active block: BSF is behind by .241 on Days and .264 on Years
+  \item Six blocks: the gap is tiny on five sets, but remains on Years, Colors and Geography
+\end{itemize}
+\take{Better encoders helped both methods, so the SAE stayed level or ahead.}
+\end{frame}
+\note{Matching pursuit picks one unit, subtracts what it explains, and repeats. Both methods were offered the same encoder choices.}
+
+\begin{frame}{Result 2: a few fixed units for colour}
+\centering
+\includegraphics[width=0.84\textwidth]{figures/fig_geometry.pdf}
+\small
+\begin{itemize}
+  \item With 9 fixed atoms: \textbf{BSF .864}, \textbf{SAE .700}, PCA .870
+  \item The SAE needs 12 atoms to reach .759; BSF reaches .829 with only 6
+  \item On five other sets this comparison is a tie
+\end{itemize}
+\take{On Colors, BSF is much more compact than the SAE, and about equal to PCA.}
+\end{frame}
+\note{Compactness asks how much one fixed set of units can explain for every sample. Panels b and c show test colours in the coordinates of one BSF block and of two SAE features.}
+
+\begin{frame}{What is inside a block?}
+\small
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Read-out of the label ($R^2$)} & \textbf{Block coordinates} & \textbf{Block strength only} \\
+\midrule
+Colors (hue) & \textbf{.88} & .30 \\
+Years & \textbf{.70} & .20 \\
+Age & \textbf{.69} & .50 \\
+Days & \textbf{.66} & .16 \\
+\bottomrule
+\end{tabular}
+\vspace{8pt}
+\begin{itemize}
+  \item The label is stored in the \textbf{position inside} the block, not in how strongly it fires
+  \item Colors: one SAE feature gives only .14, the best three give .65
+  \item Limit: on Age one SAE feature is better (.77), and single SAE features are often more selective
+\end{itemize}
+\take{Read a BSF block as a small map, not as a single detector.}
+\end{frame}
+\note{R squared of one means perfect prediction of the label. The colour read-out uses one seed.}
+
+\begin{frame}{Result 3: new sentence contexts}
+\small
+Train on all contexts except one, then test on the unseen one.\\[6pt]
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Temperature}} & \multicolumn{2}{c}{\textbf{Days}} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+\textbf{Unseen context} & SAE & BSF & SAE & BSF \\
+\midrule
+Rebuilding (FVE) & .504 & .522 & .741 & .760 \\
+Rebuilding, fixed units & .409 & .491 & .649 & .674 \\
+Label read-out ($R^2$) & .37 & .34 & .983 & .990 \\
+Same active units (overlap) & .34 & \textbf{.51} & .46 & \textbf{.63} \\
+\bottomrule
+\end{tabular}
+\vspace{8pt}
+\begin{itemize}
+  \item BSF keeps the same units active more often: \textbf{+.17} overlap on both sets
+  \item All other differences are ties under the win rule
+  \item On Days, contexts unlike the others are harder for every method
+\end{itemize}
+\take{More stable units, but not better rebuilding or read-out.}
+\end{frame}
+\note{Jaccard overlap is the number of shared active units divided by all active units. Random choice would give about 0.35.}
+
+\begin{frame}{Result 4: artificial shapes}
+\small
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Overlapping shape} & \textbf{PCA} & \textbf{SAE} & \textbf{BSF} \\
+\midrule
+Disk & .420 & \textbf{.991} & .968 \\
+Circle & .423 & \textbf{.992} & .969 \\
+Sphere & .328 & .893 & \textbf{.932} \\
+Torus (doughnut) & .280 & .734 & \textbf{.892} \\
+Mildly curved line & .327 & .859 & .860 \\
+Strongly curved line & .198 & \textbf{.603} & .568 \\
+\bottomrule
+\end{tabular}
+\vspace{6pt}
+\begin{itemize}
+  \item All 24 conditions: BSF has \textbf{8 wins, 5 ties, 11 losses}
+  \item Large wins only for overlapping spheres and tori
+  \item Our advance prediction (wins on disks and circles) was wrong
+\end{itemize}
+\take{Blocks help for some shapes, not for overlapping shapes in general.}
+\end{frame}
+\note{Here we know the true shape because we created it. The table shows the low-noise case, with blocks of size two.}

@@ -1,0 +1,53 @@
+% !TeX program = XeLaTeX
+% !TeX encoding = UTF-8
+% !TeX root = main
+% Layout based on the public-domain "Simple ESTIG (IPBeja)" Beamer template.
+\documentclass[xcolor=svgnames,t]{beamer}
+\usepackage[english]{babel}
+\usepackage{fontspec}
+\setmainfont[Path=fonts/,Extension=.otf,UprightFont=texgyrepagella-regular,BoldFont=texgyrepagella-bold,ItalicFont=texgyrepagella-italic,BoldItalicFont=texgyrepagella-bolditalic]{texgyrepagella-regular}
+\usepackage{array,graphicx,booktabs,amsmath,csquotes,tikz,multicol}
+
+% Template palette and theme.
+\definecolor{estigred}{RGB}{150,0,24}
+\usetheme{Rochester}
+\useoutertheme{infolines}
+\usecolortheme[named=estigred]{structure}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{note page}[plain]
+% Visible slide titles (the stock theme combination leaves them blank).
+\setbeamertemplate{frametitle}{%
+  \vspace{6pt}{\usebeamerfont{frametitle}\color{estigred}\large\bfseries\insertframetitle}%
+  \hfill\smash{\raisebox{-2.5pt}{\iitdlogo{0.78cm}}}\par
+  \vspace{1pt}{\color{estigred}\hrule height 0.8pt}\vspace{2pt}}
+
+% Institute logo: title slide, top-right of every titled slide, and closing slide.
+\newcommand{\iitdlogo}[1]{\includegraphics[height=#1]{resources/iitd_logo.png}}
+\titlegraphic{\iitdlogo{1.9cm}}
+
+\title[Concept Manifolds in LLMs]{Beyond Linear Directions: Discovering and Steering Concept Manifolds in LLMs}
+\subtitle{A fair comparison of block-sparse featurizers and sparse autoencoders}
+\author[Iqrar Ahmad]{Iqrar Ahmad\\Entry No. 2026EEZ8329}
+\institute[IIT Delhi]{Indian Institute of Technology Delhi}
+\date[\the\year]{New Delhi, \the\year}
+
+% Coloured take-home box.
+\newcommand{\take}[1]{\vfill\begin{beamercolorbox}[wd=\textwidth,sep=4pt,center,rounded=true]{title}\small #1\end{beamercolorbox}\vspace{4pt}}
+
+\begin{document}
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+\note{Good morning. My work asks how we can find curved concept shapes inside a language model, and whether we can steer the model through them. I compare two tools, block-sparse featurizers and sparse autoencoders.}
+
+\begin{frame}{Outline}
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+\input{slides/introduction}
+\input{slides/setup}
+\input{slides/results}
+\input{slides/steering}
+\input{slides/conclusion}
+\input{slides/references}
+\end{document}

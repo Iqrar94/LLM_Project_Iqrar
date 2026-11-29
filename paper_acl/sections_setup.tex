@@ -1,0 +1,56 @@
+\section{Introduction}
+\label{sec:intro}
+
+Many concepts in language models are not single directions. Days of the week form circles \citep{engels2025multidim}, and continuous attributes can lie on curved manifolds in activation space \citep{modell2025origins}. Sparse autoencoders (SAEs), the standard dictionary-learning tool for interpretability, are built from one-dimensional features and can spread one such manifold over many of them \citep{bhalla2026manifolds}. Block-sparse featurizers (BSFs) replace the feature by a small subspace that is switched on or off as a whole \citep{fel2026bsf}, which in principle lets one unit carry a circle or a surface.
+
+Whether this helps depends on what ``capturing'' a concept means. We separate four properties: how well a method \emph{reconstructs} activations, how \emph{compactly} a fixed set of units contains the concept, whether the model's output \emph{responds} to edits through those units, and whether the units are \emph{stable} across prompt contexts. We compare Grassmannian BSFs with TopK SAEs of equal dictionary size on eight concept sets from Llama-3.1-8B \citep{llama3}, with linear and non-linear dense codes as references, planted synthetic manifolds, one shared metric, matched active dimensions, equal numbers of validation-selected configurations, paired seeds, and decision rules fixed before the corresponding runs.
+
+\paragraph{Contributions.}
+(i) At matched size and budget, BSF beats linear PCA on curved concept sets but does not reconstruct better than an SAE on any low-dimensional manifold, even after changing initialisation, encoder and budget (\S\ref{sec:recon}).
+(ii) BSF's advantages are specific: a more compact label-free support on colour, label information held in block coordinates, and more stable active units on unseen contexts (\S\ref{sec:compact}, \S\ref{sec:context}).
+(iii) In activation patching and steering, most of BSF's apparent causal advantage over the SAE disappears when both edit through the same orthogonal projection; one BSF failure traces to block--concept misalignment that PCA initialisation repairs (\S\ref{sec:causal}, \S\ref{sec:why}).
+(iv) We report the negative results, including that dense codes remain stronger compressors and that PCA does about as well causally as any sparse support.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Sparse dictionaries.} SAEs follow the linear representation and superposition views of features \citep{elhage2022toy,park2024linear} and recover interpretable directions in language models \citep{cunningham2023sae}; TopK and BatchTopK variants control sparsity directly \citep{makhzani2013ksparse,gao2024scaling,bussmann2024batchtopk}. Their limitations include feature splitting and absorption \citep{chanin2024absorption} and mixed results on downstream and control tasks \citep{makelov2024principled,kantamneni2025probing,karvonen2025saebench}.
+
+\paragraph{Multi-dimensional features.} \citet{bhalla2026manifolds} formalise how SAEs can capture a manifold with a compact group of atoms or by tiling it, and find that trained SAEs often mix the two. \citet{zaher2026wall} relate manifold geometry to SAE scaling. Alternatives to one-dimensional features include block sparsity, long studied in structured sparse recovery \citep{yuan2006group,eldar2010block} and brought to representation analysis as BSFs, mainly in vision \citep{fel2026bsf}; \citet{jerpelea2026deeper} analyse BSF failure modes such as feature splitting. Mixtures of small autoencoders \citep{francel2026smixae} and bilinear autoencoders \citep{dooms2026bilinear} target the same gap. We contribute a controlled language-model comparison in which the SAE receives every option the BSF receives.
+
+\paragraph{Causal evaluation.} Interventions test whether a representation is used, not merely decodable \citep{geiger2021causal,meng2022rome,zhang2024patching,turner2023steering}. We patch and steer restricted to a fixed number of dictionary atoms.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Activations and concept sets.} We take last-token residual-stream activations at layer 19 of Llama-3.1-8B ($d=4096$) for eight prompt sets (Table~\ref{tab:data}). Splits hold out 20\% of rows for test and 15\% of the remainder for validation; Temperature instead holds out one of five templates. Formality \citep{pavlick2016formality} and sentence length \citep{merity2017pointer} turn out to need 137 and 101 principal components for 90\% of variance, against 3--33 for Temperature, Days, Colors, Age and Years, so we treat them as high-dimensional controls. Geography needs 70 components but has low local dimension (TwoNN \citealp{facco2017twonn}: 3.5).
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrlccr@{}}
+\toprule
+Set & $N$ & Label & $k$ & $G{\times}b$ & SAE \\
+\midrule
+Years & 199 & year 1800--1998 & 8 & $16{\times}2$ & 32 \\
+Days & 56 & 7 days $\times$ 8 times & 8 & $8{\times}2$ & 16 \\
+Colors & 1850 & hue of hex code & 9 & $16{\times}3$ & 48 \\
+Geography & 3028 & latitude/longitude & 9 & $16{\times}3$ & 48 \\
+Age & 99 & age 1--99 & 8 & $8{\times}2$ & 16 \\
+Temperature & 750 & $^\circ$F, 5 templates & 8 & $8{\times}2$ & 16 \\
+\midrule
+Formality & 1000 & human rating & 8 & $8{\times}2$ & 16 \\
+Sent.\ length & 5000 & word count & 8 & $8{\times}2$ & 16 \\
+\bottomrule
+\end{tabular}
+\caption{Concept sets. $k$: active dimensions for every method; $G{\times}b$: BSF blocks and block size ($k/b$ blocks active); SAE: number of features (at least 16, else $Gb$). Dictionaries are deliberately matched and small.}
+\label{tab:data}
+\end{table}
+
+\paragraph{Methods.} The \textbf{TopK SAE} encodes $z=\mathrm{TopK}_k(\mathrm{ReLU}(W(x-\mu)+c))$, with $\mu$ the training mean, and decodes with unit-norm columns. The \textbf{Grassmannian BSF} \citep{fel2026bsf} has $G$ orthonormal frames $D_g\in\mathbb{R}^{b\times d}$ (kept orthonormal by QR), codes $z_g=\gamma_g D_g(x-\beta)$ with a learned gain $\gamma_g$, keeps the $k/b$ blocks of largest $\lVert z_g\rVert$, and reconstructs $\hat x=\sum_g D_g^\top z_g+\beta$, with $\beta$ initialised at $\mu$. Codes are signed, so a block with $b=2$ can express circular phase. \textbf{References} are PCA with $k$ components, RBF kernel PCA \citep{scholkopf1998kpca} and a two-layer dense autoencoder with a $k$-dimensional bottleneck. The last two are not sparse and indicate what a non-linear $k$-dimensional code can do.
+
+\paragraph{Fairness protocol.} Every method is scored by the same held-out fraction of variance explained,
+\begin{equation}
+\mathrm{FVE}=1-\frac{\sum_x\lVert x-\hat x\rVert^2}{\sum_x\lVert x-\mu\rVert^2}.
+\end{equation}
+Using one centre matters: measuring a BSF around its own learned bias $\beta$ inflated one score from 0.540 to 0.947 in our early runs. Each method gets at most four configurations, selected on validation, and is scored once on test: for BSF, \{random, data\} initialisation $\times$ learning rate \{1e-3, 3e-3\} (250 epochs, batch 32); for the SAE, learning rate \{5e-4, 2e-3\} $\times$ \{1200, 4000\} steps; kernel width (4 values) for kernel PCA; width and learning rate (2$\times$2) for the autoencoder. We call these the \emph{base} models. Comparisons use five paired seeds; a method \textbf{wins} only if the mean paired difference exceeds two paired standard deviations with the same sign in all seeds, and otherwise the result is a \textbf{tie}. Two follow-ups apply symmetric changes: \textbf{+PCA init} replaces one initialisation option in \emph{both} methods by initialisation at the top principal directions (consecutive pairs or triples for BSF frames), with 4000 SAE steps; \textbf{+encoders} is described in \S\ref{sec:recon}.

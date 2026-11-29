@@ -1,0 +1,31 @@
+\begin{tabular}{@{}ll cc cc c cc cc@{}}
+\toprule
+ & & \multicolumn{4}{c}{Days} & & \multicolumn{4}{c}{Colors} \\
+\cmidrule(lr){3-6}\cmidrule(l){8-11}
+ & & \multicolumn{2}{c}{Base} & \multicolumn{2}{c}{+PCA init} & & \multicolumn{2}{c}{Base} & \multicolumn{2}{c}{+PCA init} \\
+Support & Edit & Rec & Cau & Rec & Cau & & Rec & Cau & Rec & Cau \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{(a) Activation patching: logit-difference recovery}} \\[1pt]
+PCA & either & .60 & .61 & .60 & .61 &  & .51 & .50 & .51 & .50 \\
+\midrule
+BSF & code & .41 & .46 & .60 & .60 &  & .49 & .49 & .50 & .50 \\
+SAE & code & .48 & .60 & .48 & .61 &  & .23 & .28 & .37 & .43 \\
+$\Delta$ & code & $-$.07\,T & $-$.15\,T & \textbf{$+$.12\,W} & $-$.01\,T &  & \textbf{$+$.26\,W} & \textbf{$+$.22\,W} & \textbf{$+$.13\,W} & $+$.07\,T \\
+\midrule
+BSF & proj. & .41 & .45 & .60 & .60 &  & .49 & .49 & .50 & .50 \\
+SAE & proj. & .55 & .63 & .54 & .63 &  & .43 & .46 & .47 & .48 \\
+$\Delta$ & proj. & \textbf{$-$.14\,L} & $-$.18\,T & $+$.06\,T & $-$.03\,T &  & \textbf{$+$.05\,W} & \textbf{$+$.04\,W} & $+$.03\,T & $+$.02\,T \\
+\midrule
+\midrule
+\multicolumn{11}{@{}l}{\emph{(b) Steering: target-answer hit rate}} \\[1pt]
+PCA & either & .82 & .84 & .82 & .84 &  & .26 & .26 & .26 & .26 \\
+\midrule
+BSF & code & .34 & .41 & .79 & .75 &  & .24 & .24 & .24 & .24 \\
+SAE & code & .52 & .80 & .54 & .82 &  & .04 & .05 & .10 & .14 \\
+$\Delta$ & code & $-$.18\,T & $-$.39\,T & \textbf{$+$.25\,W} & $-$.06\,T &  & \textbf{$+$.20\,W} & \textbf{$+$.19\,W} & \textbf{$+$.14\,W} & \textbf{$+$.10\,W} \\
+\midrule
+BSF & proj. & .34 & .37 & .79 & .75 &  & .24 & .24 & .24 & .24 \\
+SAE & proj. & .67 & .84 & .67 & .84 &  & .18 & .19 & .24 & .24 \\
+$\Delta$ & proj. & \textbf{$-$.33\,L} & $-$.47\,T & $+$.12\,T & $-$.09\,T &  & \textbf{$+$.06\,W} & \textbf{$+$.05\,W} & $+$.01\,T & $+$.00\,T \\
+\bottomrule
+\end{tabular}

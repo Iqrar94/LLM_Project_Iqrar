@@ -1,0 +1,7 @@
+\section*{Limitations}
+
+Our claims are bounded in five ways. \textbf{Scale:} dictionaries have 16--48 atoms and are trained on single concept sets, far from SAEs with thousands of features trained on general text; we do not know whether the comparisons transfer. \textbf{Scope:} one model, one layer and last-token activations. \textbf{Data:} Days has 56 prompts and Age 99, so some test sets are very small (11 Days test prompts per seed, 6 usable in one), and the block-coordinate read-out uses one seed. New split seeds re-use the same prompts. \textbf{Causal coverage:} only two concepts yield a usable test; Colors steering has a low ceiling; we edit one layer and position. The PCA initialisation was discovered on Days. The causal tests use the base and +PCA-init models, not those with improved encoders. The projection-edit controls were added after the code-edit results were known; they re-use the same supports and prompts, and causally selected supports were themselves chosen with the code edit. \textbf{Analysis:} the geometry-descriptor correlation has eight points, the budget sweep is exploratory and uses validation data, the two-standard-deviation rule is a conservative heuristic rather than a significance test, and no correction is made across the many comparisons. Hyper-parameter search is limited to four configurations per method, and dense codes are compared at equal dimensionality, not equal description length.
+
+\section{Conclusion}
+\label{sec:conclusion}
+\input{sections_conclusion}

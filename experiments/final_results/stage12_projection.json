@@ -1,0 +1,582 @@
+{
+ "orig|colors|42": {
+  "patch": {
+   "pca_refit|code": 0.5432328004390001,
+   "pca_refit|proj": 0.542870481684804,
+   "sae_refit|code": 0.267382566165179,
+   "sae_refit|proj": 0.45612926688045263,
+   "bsf_refit|code": 0.5180980123579502,
+   "bsf_refit|proj": 0.5187669489532709,
+   "pca_causal|code": 0.5394641544669867,
+   "pca_causal|proj": 0.5392037376761436,
+   "sae_causal|code": 0.30006503174081445,
+   "sae_causal|proj": 0.4745115427300334,
+   "bsf_causal|code": 0.5240860251709819,
+   "bsf_causal|proj": 0.5222306894138455
+  },
+  "stored": {
+   "pca_refit|code": 0.5431595925241709,
+   "sae_refit|code": 0.267382566165179,
+   "bsf_refit|code": 0.5180980123579502,
+   "pca_causal|code": 0.5392037376761436,
+   "sae_causal|code": 0.30006503174081445,
+   "bsf_causal|code": 0.5240860251709819
+  },
+  "n_pairs": 80,
+  "refit_support_match": {
+   "bsf": true,
+   "sae": true
+  }
+ },
+ "v2|colors|42": {
+  "patch": {
+   "pca_refit|code": 0.5432328004390001,
+   "pca_refit|proj": 0.542870481684804,
+   "sae_refit|code": 0.40403468646109103,
+   "sae_refit|proj": 0.5077064447104931,
+   "bsf_refit|code": 0.5180980123579502,
+   "bsf_refit|proj": 0.5187669489532709,
+   "pca_causal|code": 0.5394641544669867,
+   "pca_causal|proj": 0.5392037376761436,
+   "sae_causal|code": 0.4643905622884631,
+   "sae_causal|proj": 0.516292366757989,
+   "bsf_causal|code": 0.5240860251709819,
+   "bsf_causal|proj": 0.5222306894138455
+  },
+  "stored": {
+   "pca_refit|code": 0.5431595925241709,
+   "sae_refit|code": 0.40403468646109103,
+   "bsf_refit|code": 0.5180980123579502,
+   "pca_causal|code": 0.5392037376761436,
+   "sae_causal|code": 0.4643905622884631,
+   "bsf_causal|code": 0.5240860251709819
+  },
+  "n_pairs": 80,
+  "refit_support_match": {
+   "bsf": true,
+   "sae": true
+  }
+ },
+ "orig|colors|7": {
+  "patch": {
+   "pca_refit|code": 0.5166181428357959,
+   "pca_refit|proj": 0.5166181428357959,
+   "sae_refit|code": 0.2623119448311627,
+   "sae_refit|proj": 0.4659175781533122,
+   "bsf_refit|code": 0.4979277349077165,
+   "bsf_refit|proj": 0.4976884376257658,
+   "pca_causal|code": 0.511822247877717,
+   "pca_causal|proj": 0.511822247877717,
+   "sae_causal|code": 0.27375433878041805,
+   "sae_causal|proj": 0.4622430199757218,
+   "bsf_causal|code": 0.4916520335711539,
+   "bsf_causal|proj": 0.48978893337771295
+  },
+  "stored": {
+   "pca_refit|code": 0.5164675405249,
+   "sae_refit|code": 0.2623119448311627,
+   "bsf_refit|code": 0.4979277349077165,
+   "pca_causal|code": 0.511301414296031,
+   "sae_causal|code": 0.27375433878041805,
+   "bsf_causal|code": 0.4916520335711539
+  },
+  "n_pairs": 80,
+  "refit_support_match": {
+   "bsf": true,
+   "sae": true
+  }
+ },
+ "v2|colors|7": {
+  "patch": {
+   "pca_refit|code": 0.5166181428357959,
+   "pca_refit|proj": 0.5166181428357959,
+   "sae_refit|code": 0.37310765744186936,
+   "sae_refit|proj": 0.43151346407830715,
+   "bsf_refit|code": 0.4979277349077165,
+   "bsf_refit|proj": 0.4976884376257658,
+   "pca_causal|code": 0.511822247877717,
+   "pca_causal|proj": 0.511822247877717,
+   "sae_causal|code": 0.42673566825687886,
+   "sae_causal|proj": 0.4600915478542447,
+   "bsf_causal|code": 0.4916520335711539,
+   "bsf_causal|proj": 0.48978893337771295
+  },
+  "stored": {
+   "pca_refit|code": 0.5164675405249,
+   "sae_refit|code": 0.37310765744186936,
+   "bsf_refit|code": 0.4979277349077165,
+   "pca_causal|code": 0.511301414296031,
+   "sae_causal|code": 0.42673566825687886,
+   "bsf_causal|code": 0.4916520335711539
+  },
+  "n_pairs": 80,
+  "refit_support_match": {
+   "bsf": true,
+   "sae": true
+  }
+ },
+ "orig|colors|123": {
+  "patch": {
+   "pca_refit|code": 0.5101307172328233,
+   "pca_refit|proj": 0.5103653367608786,
+   "sae_refit|code": 0.14579395903274417,
+   "sae_refit|proj": 0.4002034118399024,
+   "bsf_refit|code": 0.483604815043509,
+   "bsf_refit|proj": 0.4804498454555869,
+   "pca_causal|code": 0.4912958361208439,
+   "pca_causal|proj": 0.4912958361208439,
+   "sae_causal|code": 0.22672950678970666,
+   "sae_causal|proj": 0.4240966184064746,
+   "bsf_causal|code": 0.4752078287303448,
+   "bsf_causal|proj": 0.47412649169564247
+  },
+  "stored": {
+   "pca_refit|code": 0.5106011856347322,
+   "sae_refit|code": 0.14579395903274417,
+   "bsf_refit|code": 0.483604815043509,
+   "pca_causal|code": 0.4912958361208439,
+   "sae_causal|code": 0.22672950678970666,
+   "bsf_causal|code": 0.4752078287303448
+  },
+  "n_pairs": 80,
+  "refit_support_match": {
+   "bsf": true,
+   "sae": true
+  }
+ },
+ "v2|colors|123": {
+  "patch": {
+   "pca_refit|code": 0.5101307172328233,
+   "pca_refit|proj": 0.5103653367608786,
+   "sae_refit|code": 0.35080942464992404,
+   "sae_refit|proj": 0.4766743429005146,
+   "bsf_refit|code": 0.49884814377874137,
+   "bsf_refit|proj": 0.49700989946722984,
+   "pca_causal|code": 0.4912958361208439,
+   "pca_causal|proj": 0.4912958361208439,
+   "sae_causal|code": 0.4392628819681704,
+   "sae_causal|proj": 0.4753510618582368,
+   "bsf_causal|code": 0.5041884588077664,
+   "bsf_causal|proj": 0.5041374569758773
+  },
+  "stored": {
+   "pca_refit|code": 0.5106011856347322,
+   "sae_refit|code": 0.35080942464992404,
+   "bsf_refit|code": 0.49884814377874137,
+   "pca_causal|code": 0.4912958361208439,
+   "sae_causal|code": 0.4392628819681704,
+   "bsf_causal|code": 0.5041884588077664
+  },
+  "n_pairs": 80,
+  "refit_support_match": {
+   "bsf": true,
+   "sae": true
+  }
+ },
+ "orig|colors|0": {
+  "patch": {
+   "pca_refit|code": 0.4814931571483612,
+   "pca_refit|proj": 0.48113601431250574,
+   "sae_refit|code": 0.26254220833070574,
+   "sae_refit|proj": 0.4251788442954421,
+   "bsf_refit|code": 0.45390569474548104,
+   "bsf_refit|proj": 0.4608765060082078,
+   "pca_causal|code": 0.489489758759737,
+   "pca_causal|proj": 0.4898685462772846,
+   "sae_causal|code": 0.3501303053461015,
+   "sae_causal|proj": 0.48507174709811807,
+   "bsf_causal|code": 0.49623877871781585,
+   "bsf_causal|proj": 0.49677098672837017
+  },
+  "stored": {
+   "pca_refit|code": 0.48113601431250574,
+   "sae_refit|code": 0.26254220833070574,
+   "bsf_refit|code": 0.45390569474548104,
+   "pca_causal|code": 0.4898685462772846,
+   "sae_causal|code": 0.3501303053461015,
+   "bsf_causal|code": 0.49623877871781585
+  },
+  "n_pairs": 80,
+  "refit_support_match": {
+   "bsf": true,
+   "sae": true
+  }
+ },
+ "v2|colors|0": {
+  "patch": {
+   "pca_refit|code": 0.4814931571483612,
+   "pca_refit|proj": 0.48113601431250574,
+   "sae_refit|code": 0.37388513423502445,
+   "sae_refit|proj": 0.4427146431058645,
+   "bsf_refit|code": 0.46916415728628635,
+   "bsf_refit|proj": 0.46130080372095106,
+   "pca_causal|code": 0.489489758759737,
+   "pca_causal|proj": 0.4898685462772846,
+   "sae_causal|code": 0.459812168776989,
+   "sae_causal|proj": 0.48491918612271545,
+   "bsf_causal|code": 0.45506117343902586,
+   "bsf_causal|proj": 0.4531486384570599
+  },
+  "stored": {
+   "pca_refit|code": 0.48113601431250574,
+   "sae_refit|code": 0.37388513423502445,
+   "bsf_refit|code": 0.46916415728628635,
+   "pca_causal|code": 0.4898685462772846,
+   "sae_causal|code": 0.459812168776989,
+   "bsf_causal|code": 0.45506117343902586
+  },
+  "n_pairs": 80,
+  "refit_support_match": {
+   "bsf": true,
+   "sae": true
+  }
+ },
+ "orig|colors|1": {
+  "patch": {
+   "pca_refit|code": 0.5235955581068993,
+   "pca_refit|proj": 0.5235955581068993,
+   "sae_refit|code": 0.210252211173065,
+   "sae_refit|proj": 0.4205944795161486,
+   "bsf_refit|code": 0.4809923921711743,
+   "bsf_refit|proj": 0.47974778097122905,
+   "pca_causal|code": 0.49140835031867025,
+   "pca_causal|proj": 0.4900194615125656,
+   "sae_causal|code": 0.23405953149776906,
+   "sae_causal|proj": 0.4416894860565662,
+   "bsf_causal|code": 0.4809923921711743,
+   "bsf_causal|proj": 0.47974778097122905
+  },
+  "stored": {
+   "pca_refit|code": 0.5235955581068993,
+   "sae_refit|code": 0.210252211173065,
+   "bsf_refit|code": 0.4809923921711743,
+   "pca_causal|code": 0.49140835031867025,
+   "sae_causal|code": 0.23405953149776906,
+   "bsf_causal|code": 0.4809923921711743
+  },
+  "n_pairs": 80,
+  "refit_support_match": {
+   "bsf": true,
+   "sae": true
+  }
+ },
+ "v2|colors|1": {
+  "patch": {
+   "pca_refit|code": 0.5235955581068993,
+   "pca_refit|proj": 0.5235955581068993,
+   "sae_refit|code": 0.3553470986895263,
+   "sae_refit|proj": 0.4711812731809914,
+   "bsf_refit|code": 0.5291040599346161,
+   "bsf_refit|proj": 0.5287434678524733,
+   "pca_causal|code": 0.49140835031867025,
+   "pca_causal|proj": 0.4900194615125656,
+   "sae_causal|code": 0.38238314259797335,
+   "sae_causal|proj": 0.46532823946326973,
+   "bsf_causal|code": 0.5291040599346161,
+   "bsf_causal|proj": 0.5287434678524733
+  },
+  "stored": {
+   "pca_refit|code": 0.5235955581068993,
+   "sae_refit|code": 0.3553470986895263,
+   "bsf_refit|code": 0.5291040599346161,
+   "pca_causal|code": 0.49140835031867025,
+   "sae_causal|code": 0.38238314259797335,
+   "bsf_causal|code": 0.5291040599346161
+  },
+  "n_pairs": 80,
+  "refit_support_match": {
+   "bsf": true,
+   "sae": true
+  }
+ },
+ "orig|days|42": {
+  "patch": {
+   "pca_refit|code": 0.6072183061729778,
+   "pca_refit|proj": 0.6072183061729778,
+   "sae_refit|code": 0.4467408023774624,
+   "sae_refit|proj": 0.5429734330285679,
+   "bsf_refit|code": 0.37010316076603805,
+   "bsf_refit|proj": 0.3638230132108385,
+   "pca_causal|code": 0.6035400832241232,
+   "pca_causal|proj": 0.6035400832241232,
+   "sae_causal|code": 0.5670239654454318,
+   "sae_causal|proj": 0.6343853338198229,
+   "bsf_causal|code": 0.4417136292269623,
+   "bsf_causal|proj": 0.43047044504518533
+  },
+  "stored": {
+   "pca_refit|code": 0.6072183061729778,
+   "sae_refit|code": 0.4467408023774624,
+   "bsf_refit|code": 0.37010316076603805,
+   "pca_causal|code": 0.6037529855966568,
+   "sae_causal|code": 0.5670239654454318,
+   "bsf_causal|code": 0.4417136292269623
+  },
+  "n_pairs": 22,
+  "refit_support_match": {
+   "bsf": true,
+   "sae": true
+  }
+ },
+ "v2|days|42": {
+  "patch": {
+   "pca_refit|code": 0.6072183061729778,
+   "pca_refit|proj": 0.6072183061729778,
+   "sae_refit|code": 0.4467408023774624,
+   "sae_refit|proj": 0.5429734330285679,
+   "bsf_refit|code": 0.597500276836482,
+   "bsf_refit|proj": 0.5968378782272339,
+   "pca_causal|code": 0.6035400832241232,
+   "pca_causal|proj": 0.6035400832241232,
+   "sae_causal|code": 0.5670239654454318,
+   "sae_causal|proj": 0.6343853338198229,
+   "bsf_causal|code": 0.5742271298711951,
+   "bsf_causal|proj": 0.5711874853480946
+  },
+  "stored": {
+   "pca_refit|code": 0.6072183061729778,
+   "sae_refit|code": 0.4467408023774624,
+   "bsf_refit|code": 0.597500276836482,
+   "pca_causal|code": 0.6037529855966568,
+   "sae_causal|code": 0.5670239654454318,
+   "bsf_causal|code": 0.5742271298711951
+  },
+  "n_pairs": 22,
+  "refit_support_match": {
+   "bsf": true,
+   "sae": true
+  }
+ },
+ "orig|days|7": {
+  "patch": {
+   "pca_refit|code": 0.593721672215245,
+   "pca_refit|proj": 0.5934949659488418,
+   "sae_refit|code": 0.5262651944702322,
+   "sae_refit|proj": 0.5557505935430527,
+   "bsf_refit|code": 0.4181633531539278,
+   "bsf_refit|proj": 0.4124425203454765,
+   "pca_causal|code": 0.593721672215245,
+   "pca_causal|proj": 0.5934949659488418,
+   "sae_causal|code": 0.6242704513398084,
+   "sae_causal|proj": 0.6271899383176457,
+   "bsf_causal|code": 0.46126303855668416,
+   "bsf_causal|proj": 0.4482598916034807
+  },
+  "stored": {
+   "pca_refit|code": 0.5934949659488418,
+   "sae_refit|code": 0.5262651944702322,
+   "bsf_refit|code": 0.4181633531539278,
+   "pca_causal|code": 0.5934949659488418,
+   "sae_causal|code": 0.6242704513398084,
+   "bsf_causal|code": 0.46126303855668416
+  },
+  "n_pairs": 22,
+  "refit_support_match": {
+   "bsf": true,
+   "sae": true
+  }
+ },
+ "v2|days|7": {
+  "patch": {
+   "pca_refit|code": 0.593721672215245,
+   "pca_refit|proj": 0.5934949659488418,
+   "sae_refit|code": 0.5262651944702322,
+   "sae_refit|proj": 0.5557505935430527,
+   "bsf_refit|code": 0.6217709766192869,
+   "bsf_refit|proj": 0.6204772740602493,
+   "pca_causal|code": 0.593721672215245,
+   "pca_causal|proj": 0.5934949659488418,
+   "sae_causal|code": 0.6242704513398084,
+   "sae_causal|proj": 0.6271899383176457,
+   "bsf_causal|code": 0.621520536867055,
+   "bsf_causal|proj": 0.6204772740602493
+  },
+  "stored": {
+   "pca_refit|code": 0.5934949659488418,
+   "sae_refit|code": 0.5262651944702322,
+   "bsf_refit|code": 0.6217709766192869,
+   "pca_causal|code": 0.5934949659488418,
+   "sae_causal|code": 0.6242704513398084,
+   "bsf_causal|code": 0.621520536867055
+  },
+  "n_pairs": 22,
+  "refit_support_match": {
+   "bsf": true,
+   "sae": true
+  }
+ },
+ "orig|days|123": {
+  "patch": {
+   "pca_refit|code": 0.6157351664521478,
+   "pca_refit|proj": 0.6157351664521478,
+   "sae_refit|code": 0.4392197911034931,
+   "sae_refit|proj": 0.5529090355743062,
+   "bsf_refit|code": 0.485179249112579,
+   "bsf_refit|proj": 0.4850043382664973,
+   "pca_causal|code": 0.6157351664521478,
+   "pca_causal|proj": 0.6157351664521478,
+   "sae_causal|code": 0.5647615478797392,
+   "sae_causal|proj": 0.6208347935568203,
+   "bsf_causal|code": 0.5979714312336661,
+   "bsf_causal|proj": 0.5902453525499864
+  },
+  "stored": {
+   "pca_refit|code": 0.6154739355499094,
+   "sae_refit|code": 0.4392197911034931,
+   "bsf_refit|code": 0.485179249112579,
+   "pca_causal|code": 0.6154739355499094,
+   "sae_causal|code": 0.5647615478797392,
+   "bsf_causal|code": 0.5979714312336661
+  },
+  "n_pairs": 22,
+  "refit_support_match": {
+   "bsf": true,
+   "sae": true
+  }
+ },
+ "v2|days|123": {
+  "patch": {
+   "pca_refit|code": 0.6157351664521478,
+   "pca_refit|proj": 0.6157351664521478,
+   "sae_refit|code": 0.4432841661301526,
+   "sae_refit|proj": 0.5421467504718087,
+   "bsf_refit|code": 0.6291246129707857,
+   "bsf_refit|proj": 0.6284358596259897,
+   "pca_causal|code": 0.6157351664521478,
+   "pca_causal|proj": 0.6157351664521478,
+   "sae_causal|code": 0.5898552550510927,
+   "sae_causal|proj": 0.6327385103160684,
+   "bsf_causal|code": 0.6291246129707857,
+   "bsf_causal|proj": 0.6284358596259897
+  },
+  "stored": {
+   "pca_refit|code": 0.6154739355499094,
+   "sae_refit|code": 0.4432841661301526,
+   "bsf_refit|code": 0.6291246129707857,
+   "pca_causal|code": 0.6154739355499094,
+   "sae_causal|code": 0.5898552550510927,
+   "bsf_causal|code": 0.6291246129707857
+  },
+  "n_pairs": 22,
+  "refit_support_match": {
+   "bsf": true,
+   "sae": true
+  }
+ },
+ "orig|days|0": {
+  "patch": {
+   "pca_refit|code": 0.5119505199519071,
+   "pca_refit|proj": 0.5117340683937073,
+   "sae_refit|code": 0.4440356465903195,
+   "sae_refit|proj": 0.49414732645858417,
+   "bsf_refit|code": 0.3713768310844898,
+   "bsf_refit|proj": 0.3681579687717286,
+   "pca_causal|code": 0.5554447837851264,
+   "pca_causal|proj": 0.5554447837851264,
+   "sae_causal|code": 0.5647541054270484,
+   "sae_causal|proj": 0.5647364163940604,
+   "bsf_causal|code": 0.39760108292102814,
+   "bsf_causal|proj": 0.3865086111155423
+  },
+  "stored": {
+   "pca_refit|code": 0.5120919793844223,
+   "sae_refit|code": 0.4440356465903195,
+   "bsf_refit|code": 0.3713768310844898,
+   "pca_causal|code": 0.5554447837851264,
+   "sae_causal|code": 0.5647541054270484,
+   "bsf_causal|code": 0.39760108292102814
+  },
+  "n_pairs": 22,
+  "refit_support_match": {
+   "bsf": true,
+   "sae": true
+  }
+ },
+ "v2|days|0": {
+  "patch": {
+   "pca_refit|code": 0.5119505199519071,
+   "pca_refit|proj": 0.5117340683937073,
+   "sae_refit|code": 0.4440356465903195,
+   "sae_refit|proj": 0.49414732645858417,
+   "bsf_refit|code": 0.4874571961435405,
+   "bsf_refit|proj": 0.48664350604469125,
+   "pca_causal|code": 0.5554447837851264,
+   "pca_causal|proj": 0.5554447837851264,
+   "sae_causal|code": 0.5647541054270484,
+   "sae_causal|proj": 0.5647364163940604,
+   "bsf_causal|code": 0.47307127578692004,
+   "bsf_causal|proj": 0.47589232704856177
+  },
+  "stored": {
+   "pca_refit|code": 0.5120919793844223,
+   "sae_refit|code": 0.4440356465903195,
+   "bsf_refit|code": 0.4874571961435405,
+   "pca_causal|code": 0.5554447837851264,
+   "sae_causal|code": 0.5647541054270484,
+   "bsf_causal|code": 0.47307127578692004
+  },
+  "n_pairs": 22,
+  "refit_support_match": {
+   "bsf": true,
+   "sae": true
+  }
+ },
+ "orig|days|1": {
+  "patch": {
+   "pca_refit|code": 0.6826101765036583,
+   "pca_refit|proj": 0.6826101765036583,
+   "sae_refit|code": 0.5500193362434705,
+   "sae_refit|proj": 0.5872290134429932,
+   "bsf_refit|code": 0.41569442488253117,
+   "bsf_refit|proj": 0.41249786379436654,
+   "pca_causal|code": 0.6826101765036583,
+   "pca_causal|proj": 0.6826101765036583,
+   "sae_causal|code": 0.7004547193646431,
+   "sae_causal|proj": 0.6810936704277992,
+   "bsf_causal|code": 0.38437863687674206,
+   "bsf_causal|proj": 0.3719531719883283
+  },
+  "stored": {
+   "pca_refit|code": 0.6826101765036583,
+   "sae_refit|code": 0.5500193362434705,
+   "bsf_refit|code": 0.41569442488253117,
+   "pca_causal|code": 0.6826101765036583,
+   "sae_causal|code": 0.7004547193646431,
+   "bsf_causal|code": 0.38437863687674206
+  },
+  "n_pairs": 12,
+  "refit_support_match": {
+   "bsf": true,
+   "sae": true
+  }
+ },
+ "v2|days|1": {
+  "patch": {
+   "pca_refit|code": 0.6826101765036583,
+   "pca_refit|proj": 0.6826101765036583,
+   "sae_refit|code": 0.5500193362434705,
+   "sae_refit|proj": 0.5872290134429932,
+   "bsf_refit|code": 0.6841795568664869,
+   "bsf_refit|proj": 0.6859098002314568,
+   "pca_causal|code": 0.6826101765036583,
+   "pca_causal|proj": 0.6826101765036583,
+   "sae_causal|code": 0.7004547193646431,
+   "sae_causal|proj": 0.6810936704277992,
+   "bsf_causal|code": 0.6841795568664869,
+   "bsf_causal|proj": 0.6859098002314568
+  },
+  "stored": {
+   "pca_refit|code": 0.6826101765036583,
+   "sae_refit|code": 0.5500193362434705,
+   "bsf_refit|code": 0.6841795568664869,
+   "pca_causal|code": 0.6826101765036583,
+   "sae_causal|code": 0.7004547193646431,
+   "bsf_causal|code": 0.6841795568664869
+  },
+  "n_pairs": 12,
+  "refit_support_match": {
+   "bsf": true,
+   "sae": true
+  }
+ }
+}

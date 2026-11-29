@@ -1,0 +1,31 @@
+\section{Causal Use}
+\label{sec:causal}
+
+\paragraph{Tasks and supports.} We test whether the model's next-token prediction responds to edits confined to a fixed support. On Days, the prompt ends ``\ldots\ on Monday, so tomorrow will be'' and the answer is the following day; the layer-19 residual is edited at the last token of the concept prompt, before the question suffix. On Colors, ``The hex code \#\emph{xxxxxx} is for the color'' is answered with one of seven colour words, and we edit its last token. Every method gets the same atom budget (8 on Days, 9 on Colors), chosen in two ways: \emph{reconstruction-selected} supports (Rec) use greedy refit on training activations, without labels or model calls; \emph{causally selected} supports (Cau) take the units with the largest single-unit effect on 12 training prompts. We use only held-out prompts that the unedited model answers correctly (Days: 11 per seed, 6 in one seed; Colors: 40, from 57--75\% of candidates); each is patched into two answerable prompts of other classes.
+
+\paragraph{Two interventions.} \emph{Patching} moves a corrupt run's activation $x'$ towards the clean activation $x$; recovery is $(\Delta_{\text{edit}}-\Delta_{\text{corr}})/(\Delta_{\text{clean}}-\Delta_{\text{corr}})$, with $\Delta$ the logit difference between the clean and corrupt answers. \emph{Steering} moves a prompt of class $s$ towards every other class $t$; a hit means that the target's answer ranks first among the answer words. The full-activation versions reach recovery .645 (Days) and .530 (Colors) and hit rates .865 and .256; a random subspace of equal dimension inside the top 20 principal components reaches .222, .223, .080 and .057.
+
+\paragraph{Two edit operators.} The \emph{code edit} acts through each method's codes on the support $S$. Patching adds $\sum_{j\in S} D_j^\top\big(c_j(x)-c_j(x')\big)$ to $x'$, where $c_j$ removes the BSF gain and is the ReLU activation (before top-$k$ selection) for the SAE. Steering adds the difference of class-mean codes, $\bar c_{j,t}-\bar c_{j,s}$, clipped at zero for the edited SAE activation. For PCA these edits equal the orthogonal projections $P_S(x-x')$ and $P_S(\mu_t-\mu_s)$, where $\mu_c$ is the mean training activation of class $c$. For BSF they would be exact projections if the selected blocks were mutually orthogonal; in our runs the two versions give mean scores within .012 in patching and .004 in steering, except one steering setting (base Days, causal: .41 vs.\ .37). For the SAE nothing enforces this, since its codes pass through a ReLU encoder trained for sparse reconstruction and its decoder directions are not orthogonal. We therefore also apply the \emph{projection edit}, $P_S(x-x')$ or $P_S(\mu_t-\mu_s)$, to the same supports and prompts. It compares what the supports span, independently of each method's encoder.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{5.2pt}
+\input{tables/causal}
+\caption{Causal tests on the real model (mean of 5 seeds). Rec: reconstruction-selected support; Cau: causally selected support. $\Delta=$ BSF $-$ SAE with the paired verdict W/T/L; wins and losses in bold. PCA does not depend on the initialisation option, and its two edits are identical.}
+\label{tab:causal}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.92\textwidth]{figures/fig_causal.pdf}
+\caption{Patching recovery for reconstruction-selected supports (mean $\pm$ s.d., 5 seeds). Filled bars: code edit; hatched bars: projection edit on the same supports. Changing the edit moves the SAE but barely moves BSF in these settings.}
+\label{fig:causal}
+\end{figure*}
+
+\paragraph{Much of the gap is the edit.} Under the code edit BSF looks clearly stronger: over the 16 comparisons in Table~\ref{tab:causal} it wins \textbf{9, ties 7 and loses none}. On base Colors models, nine SAE features recover .23 in patching, the level of a random subspace, and almost never steer the answer (.04, random .06), against .49 and .24 for three BSF blocks. The projection edit raises the SAE to .43 and .18 on these identical supports. It raises the SAE's mean in every one of the 16 settings (Figure~\ref{fig:causal} shows patching), and the verdict becomes \textbf{4 wins, 10 ties and 2 losses}, with the same split for patching and for steering (2/5/1 each). The low SAE scores therefore did not mean that its selected directions miss what the model reads; they came largely from how the edit was written. A likely but untested reason is that differences between ReLU codes recover only part of the needed change within the span of the selected directions.
+
+\paragraph{What survives the matched edit.} All four remaining BSF wins are on base Colors models and are small ($+$.04 to $+$.06); there BSF blocks also capture more of the hue direction (\S\ref{sec:why}). With +PCA init all four become ties. Both losses are on base Days models with reconstruction-selected supports (patching .41 vs.\ .55; steering .34 vs.\ .67); with causally selected supports the SAE is also ahead on average, though not by the decision rule. PCA initialisation repairs the BSF support on Days under either edit: with reconstruction-selected supports, patching rises from .41 to .60 and steering from .34 to .79, while the SAE moves by at most .02. This matches the repaired concept capture of Table~\ref{tab:capture}, but under the projection edit it yields only ties against the SAE.
+
+\paragraph{PCA is hard to beat.} Principal components score as high as BSF, or higher, in all settings but one (patching, where BSF leads by .002). On these two concepts a linear subspace fitted without labels or sparsity contributes at least as much causally as the BSF support of the same size.
+
+\paragraph{Coverage.} Colors steering has a low ceiling (the full update hits .256), probably because earlier hex-code tokens still carry the original colour, so patching is the more informative Colors measure. For Years and Age, even the full activation patch at the last token recovered under .04, so supports cannot be compared there.

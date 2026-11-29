@@ -1,0 +1,55 @@
+\section{Conclusions and future work}
+
+\begin{frame}{Take-home messages}
+\small
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Where blocks help}
+\begin{itemize}
+  \item Better than linear PCA on curved sets
+  \item Colour held in fewer fixed units
+  \item Labels readable inside a block
+  \item More stable units in new contexts
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Where they do not}
+\begin{itemize}
+  \item No better rebuilding than the SAE
+  \item Compactness gain mainly on Colors
+  \item Causal lead mostly disappears with a matched edit
+  \item PCA is hard to beat
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\take{Advice: edit both methods in the same way, and report PCA and random baselines.}
+\end{frame}
+\note{Blocks help in a few specific ways. They are not better overall. The most useful lesson is about how to compare methods fairly.}
+
+\begin{frame}{Limitations}
+\begin{itemize}
+  \item \textbf{Small scale:} 16--48 atoms; each model trained on one concept set
+  \item \textbf{Narrow scope:} one language model, one layer, last token only
+  \item \textbf{Little data:} for example, only 11 test prompts per seed on Days
+  \item \textbf{Few causal tests:} only Days and Colors gave a usable test
+  \item \textbf{Added later:} the projection edit came after the code-edit results (post hoc)
+  \item \textbf{Fix found on Days:} the PCA start is not independently tested there
+  \item \textbf{Statistics:} a rule of thumb for wins; no correction for many comparisons
+\end{itemize}
+\end{frame}
+\note{I do not know whether these results hold for large dictionaries trained on general text.}
+
+\begin{frame}{Future work}
+\begin{itemize}
+  \item Train \textbf{large dictionaries} on general text and repeat the comparison
+  \item Test \textbf{other models}, layers and token positions
+  \item Find \textbf{more concept tasks} where editing clearly changes the answer
+  \item Run the causal tests on the improved-encoder models
+  \item Test the PCA start on concepts that were not used to discover it
+  \item Study why BSF falls behind when only a few blocks can be active
+\end{itemize}
+\take{Open question: do these patterns hold at larger scale?}
+\end{frame}
+\note{These are next steps that follow from the limitations. None of them has been done yet.}

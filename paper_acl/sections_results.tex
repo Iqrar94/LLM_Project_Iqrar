@@ -1,0 +1,80 @@
+\section{Reconstruction}
+\label{sec:recon}
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}l ccc cc r c cc r c@{}}
+\toprule
+ & \multicolumn{3}{c}{Dense references} & \multicolumn{4}{c}{Base} & \multicolumn{4}{c}{+PCA init (both methods)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}\cmidrule(l){9-12}
+Set & PCA & kPCA & AE & BSF & SAE & $\Delta$ & & BSF & SAE & $\Delta$ & \\
+\midrule
+Years & .396 & .499 & .455 & .706 & .733 & $-$.027 & L & .706 & .739 & $-$.033 & L \\
+Days & .788 & .833 & .826 & .894 & .908 & $-$.015 & T & .913 & .917 & $-$.004 & T \\
+Colors & .870 & .901 & .922 & .892 & .917 & $-$.025 & L & .894 & .926 & $-$.032 & L \\
+Geography & .369 & .690 & \textbf{.888} & .702 & .722 & $-$.020 & L & .703 & .722 & $-$.020 & L \\
+Age & .783 & .823 & .796 & .816 & .820 & $-$.004 & T & .824 & .820 & $+$.004 & T \\
+Temperature & .658 & .575 & .677 & .660 & .665 & $-$.005 & T & .679 & .664 & $+$.014 & T \\
+\midrule
+Formality & .235 & .291 & .273 & .285 & .269 & $+$.016 & W & .286 & .269 & $+$.017 & W \\
+Sent.\ length & .378 & .504 & \textbf{.590} & .452 & .442 & $+$.010 & W & .452 & .442 & $+$.010 & W \\
+\bottomrule
+\end{tabular}
+\caption{Held-out FVE at matched active dimensions (mean of 5 seeds). $\Delta=$ BSF $-$ SAE; W/T/L: BSF win, tie, loss under the paired two-standard-deviation rule. Bold marks cases where a dense code exceeds every sparse model by more than .01. Below the rule are the high-dimensional controls.}
+\label{tab:recon}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_reconstruction.pdf}
+\caption{(a) Paired difference in held-out FVE, BSF $-$ SAE, under three protocols (mean $\pm$ s.d., 5 seeds). No low-dimensional set has a clear BSF win. (b) Exploratory validation sweep of the number of active blocks (3 seeds; symmetric-log axis): the deficit is largest at one block and shrinks towards zero as the budget grows.}
+\label{fig:recon}
+\end{figure*}
+
+\paragraph{BSF beats linear PCA on curved sets.} At equal $k$, BSF exceeds PCA by .310 on Years, .333 on Geography and .106 on Days, and by only .021 on Colors; on the linear Temperature set the gain is .002 (Table~\ref{tab:recon}). A threshold fixed in advance (a gain of at least .02 in every seed on three of the four curved sets Years, Days, Colors and Geography) is met on Years, Days and Geography. Much of the gain reflects non-linearity: the dense autoencoder is far higher on Geography (.888) and sentence length (.590) and higher on Colors (.922).
+
+\paragraph{The SAE reconstructs at least as well.} With base models the SAE wins on Years, Colors and Geography, ties on three sets and loses only on the two high-dimensional controls, by .010--.016. Offering both methods PCA initialisation leaves this verdict unchanged. Linear read-out of the labels from the codes is similarly close (differences within .04 on seven sets; on Temperature BSF is higher, .60 vs.\ .45, with high variance).
+
+\paragraph{Better encoders help both.} To test whether BSF's tied encoder or its block selection holds it back, we put both methods in one model class (the SAE is block size 1 with non-negative codes) and offered both \{tied, untied\} encoders $\times$ \{top-$k$, block matching pursuit\} inference. Matching pursuit selects one unit, subtracts its contribution from the residual, and repeats. Each method's recipe was frozen per set on validation (3 seeds) and confirmed once on five new split seeds. Pursuit was chosen in 15 of 16 cases and raised the SAE above its +PCA-init counterpart on all eight sets. Against this matched SAE, BSF has \textbf{0 wins, 4 ties and 4 losses} (Table~\ref{tab:enc}). Its two apparent wins over the unchanged SAE disappear once the SAE receives the same encoder.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lccrc r c@{}}
+\toprule
+Set & SAE & BSF & $\Delta$ & & $\Delta_{\text{old}}$ & \\
+\midrule
+Years & .769 & .735 & $-$.034 & L & $-$.003 & T \\
+Days & .942 & .927 & $-$.015 & T & $+$.006 & T \\
+Colors & .929 & .902 & $-$.027 & L & $-$.024 & L \\
+Geography & .736 & .709 & $-$.027 & L & $-$.016 & L \\
+Age & .835 & .831 & $-$.004 & T & $+$.004 & T \\
+Temperature & .677 & .667 & $-$.010 & T & $+$.004 & T \\
+Formality & .292 & .288 & $-$.004 & T & $+$.014 & W \\
+Sent.\ length & .454 & .451 & $-$.003 & L & $+$.006 & W \\
+\bottomrule
+\end{tabular}
+\caption{+Encoders confirmation on new splits. $\Delta$: BSF $-$ SAE with the same encoder options; $\Delta_{\text{old}}$: BSF $-$ the SAE without them.}
+\label{tab:enc}
+\end{table}
+
+\paragraph{The deficit is a small-budget effect.} In an exploratory validation-only sweep (Figure~\ref{fig:recon}b), one active block puts BSF behind by .241 on Days and .264 on Years. With six blocks the gap is within $\pm$.002 on five sets, but Years, Colors and Geography remain behind at every budget and no setting yields a lead above .002. One possible explanation, which we have not tested, is combinatorial: at the base budget on Days the SAE selects 8 of 16 features (12{,}870 supports) while BSF selects 4 of 8 blocks (70).
+
+\paragraph{Changing the geometry of units does not close it.} With equal training steps, a \emph{local} BSF (one centre per block) wins on none of the eight sets and loses on six; an \emph{adaptive} BSF (blocks of size 1, 2 and 4 under a budget of $k$ dimensions) wins on one and loses on three; the global BSF scores 3 wins, 2 ties and 3 losses, with all wins on Age and the two controls.
+
+\section{Compactness and Block Coordinates}
+\label{sec:compact}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_geometry.pdf}
+\caption{Colors. (a) Held-out FVE when a fixed support is chosen on training data and its read-out is refit by least squares (5 seeds, mean $\pm$ s.d.). (b) Test points in the two leading principal components of one BSF block's coordinates, coloured by the true hue. (c) The same points on the two leading features of the best SAE feature set. Panels (b,c): seed 42.}
+\label{fig:geom}
+\end{figure*}
+
+\paragraph{A compact support, on one set.} Reconstruction lets each sample choose its own units. To ask whether a \emph{fixed} support contains a concept, we greedily select blocks or features on training data and refit a linear read-out from their codes (base models). On Colors, 9 BSF atoms reach FVE .864 against .700 for 9 SAE features (paired $\Delta=+.164$), nearly matching PCA (.870); the SAE needs 12 atoms to reach .759, while BSF reaches .829 with 6 (Figure~\ref{fig:geom}a). This large advantage does not generalise: the difference is a tie on five sets and only $+.018$ and $+.027$ on formality and sentence length. At $m=k$, PCA is at least as compact as BSF on all eight sets. An earlier selection rule without refitting had suggested a large gain on Age as well; it vanished under refitting, so we report only the refit rule.
+
+\paragraph{Dense codes are more compact still.} Retraining the dense references at each size on five low-dimensional sets (3 seeds), the better of the autoencoder and kernel PCA exceeds both sparse supports at every size tested; on Colors with 3 dimensions the autoencoder reaches .836 against .601 for BSF and .414 for the SAE.
+
+\paragraph{Labels live in coordinates, not norms.} On Colors, a $k$-nearest-neighbour read-out of hue from the three coordinates of one block reaches $R^2=.88$, against .30 from that block's norm, .14 from the best single SAE feature and .65 from the best three (Figure~\ref{fig:geom}b,c; seed 42, units chosen without test data). Coordinates also beat the norm on Days (.66 vs.\ .16), Years (.70 vs.\ .20) and Age (.69 vs.\ .50), though on Age one SAE feature is better (.77). Conversely, \emph{per-unit} tuning curves are sharper for SAE features: mean $\eta^2$ of the three most label-selective units is higher for the SAE on Colors (.63 vs.\ .47), Days and Years, and equal on Age. BSF units are better read as small coordinate systems than as individual detectors.

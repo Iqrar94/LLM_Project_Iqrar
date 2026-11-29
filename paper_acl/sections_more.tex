@@ -1,0 +1,72 @@
+\section{Stability Across Contexts}
+\label{sec:context}
+
+Temperature (5 templates $\times$ 150 values) and Days (7 days $\times$ 8 time phrases) cross every concept value with every context. A two-way variance decomposition shows very different geometry. On Days the concept main effect carries .71 of the variance and the concept--context interaction .03, and concept subspaces of different time phrases are similar (mean squared cosine .83--.97). On Temperature the template carries .80, the concept .07 and the interaction .13, and subspace similarity is low (.01--.40).
+
+We train on all contexts but one and test on the held-out context (3 seeds). Reconstruction, fixed-support reconstruction and concept read-out are \textbf{ties} between BSF and SAE on both sets (Table~\ref{tab:context}). The one consistent difference is \emph{which units fire}: the Jaccard overlap between the active units of a held-out row and of training rows with the same concept value is higher for BSF by .17 on both sets. Both methods activate half their units, so random supports would overlap at about .34 (SAE) and .36 (BSF); the Temperature SAE is at that level. More stable units did not by themselves give better reconstruction or read-out. On Days, held-out contexts whose concept subspace is less like the others transfer worse for every method: subspace similarity and the drop from seen-context to held-out FVE have Spearman $\rho$ between $-.95$ and $-1.0$ ($n=8$). Temperature shows the same direction without significance ($n=5$).
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}l ccc ccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Temperature} & \multicolumn{3}{c}{Days} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Held-out context & PCA & SAE & BSF & PCA & SAE & BSF \\
+\midrule
+FVE, adaptive & .501 & .504 & .522 & .692 & .741 & .760 \\
+FVE, fixed support & .501 & .409 & .491 & .692 & .649 & .674 \\
+Concept read-out $R^2$ & .54 & .37 & .34 & .989 & .983 & .990 \\
+Active-unit overlap & -- & .34 & \textbf{.51} & -- & .46 & \textbf{.63} \\
+\bottomrule
+\end{tabular}
+\caption{Leave-one-context-out means. Only the overlap difference between BSF and SAE passes the decision rule (difference above two standard deviations of the per-context means, same sign in every context). PCA's subspace is its only support.}
+\label{tab:context}
+\end{table}
+
+\section{When Do Blocks Help?}
+\label{sec:why}
+
+\paragraph{Planted manifolds.} Real sets confound dimension, curvature, sample size and concept type. We therefore plant disks, circles, spheres, tori and two four-harmonic curves of increasing curvature in 128 dimensions, with noise power .01 or .1 of the signal, either one manifold per sample ($k=4$) or 2 of 16 manifolds in superposition ($k=8$), 64 atoms for every method, equal training steps and 5 seeds. Over 24 conditions, global BSF scores \textbf{8 wins, 5 ties and 11 losses} against the SAE; adaptive BSF 3/10/11 and local BSF 0/4/20. The large wins are specific (Table~\ref{tab:synth}): superposed tori and spheres. Most remaining wins are .001 or smaller. Predictions fixed in advance that BSF would not lose when a shape fits in one block, and would win on superposed disks and circles, were contradicted. Manifold superposition alone therefore does not favour blocks.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Shape (linear dim.) & PCA & SAE & BSF & Local & Adapt. \\
+\midrule
+Disk (2) & .420 & \textbf{.991} & .968 & .685 & .969 \\
+Circle (2) & .423 & \textbf{.992} & .969 & .750 & .967 \\
+Sphere (3) & .328 & .893 & \textbf{.932} & .572 & .907 \\
+Torus (4) & .280 & .734 & \textbf{.892} & .516 & .827 \\
+Mild curve (8) & .327 & .859 & .860 & .629 & .823 \\
+Curved curve (8) & .198 & \textbf{.603} & .568 & .418 & .552 \\
+\bottomrule
+\end{tabular}
+\caption{Superposed synthetic manifolds, low noise: test FVE (mean of 5 seeds). BSF uses blocks of size 2.}
+\label{tab:synth}
+\end{table}
+
+\paragraph{Geometry descriptors do not predict the winner.} Across the eight real sets, participation ratio, 90\%-variance dimension, local PCA spectra and angles between neighbouring tangent planes have rank correlations with the BSF$-$SAE difference of at most $|\rho|=.17$ for the +PCA-init models and $.34$ for the base models. With $n=8$ only a very strong relation could have been detected.
+
+\paragraph{Alignment explains the Days failure.} Let $D$ hold the centred class means of a concept (day of week; hue sector) and let $P_S$ project onto the span of a support. We define \emph{concept capture} as $\lVert DP_S\rVert_F^2/\lVert D\rVert_F^2$. On both Days and Colors each full dictionary spans the concept (capture $\ge .99$), but supports of the size used in \S\ref{sec:causal} differ sharply (Table~\ref{tab:capture}). On Days even the best four base BSF blocks, chosen with knowledge of $D$, capture only .74. This is not lack of capacity: widening the BSF dictionary from 8 to 32 blocks \emph{lowers} capture of the reconstruction-selected support from .71 to .46 (3 seeds). Initialising frames from principal-component pairs raises it from .68 to .95. We found this remedy by inspecting Days, so Days is not an independent test of it; on Colors, where capture was already .97, it changes little.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Support (8 or 9 atoms) & Days & Colors \\
+\midrule
+PCA, top components & .98 & .99 \\
+SAE, reconstruction-selected & .89 & .88 \\
+SAE, best possible & .97 & .92 \\
+BSF, reconstruction-selected & .68 & \textbf{.97} \\
+BSF, best possible & .74 & \textbf{.98} \\
+BSF + PCA init, reconstruction-selected & \textbf{.95} & \textbf{.98} \\
+\bottomrule
+\end{tabular}
+\caption{Share of the class-mean (concept) direction captured by a support, training rows, mean of 5 seeds. The first five rows use base models. ``Best possible'' greedily maximises capture itself.}
+\label{tab:capture}
+\end{table}

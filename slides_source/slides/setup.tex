@@ -1,0 +1,41 @@
+\section{Experimental setup}
+
+\begin{frame}{Data: eight concept sets}
+\small
+\begin{tabular}{@{}lrlc@{}}
+\toprule
+\textbf{Concept set} & \textbf{Prompts} & \textbf{What changes (label)} & \textbf{Active $k$} \\
+\midrule
+Years & 199 & year 1800--1998 & 8 \\
+Days & 56 & 7 days $\times$ 8 times & 8 \\
+Colors & 1850 & hue of a hex colour code & 9 \\
+Geography & 3028 & latitude and longitude & 9 \\
+Age & 99 & age 1--99 & 8 \\
+Temperature & 750 & $^\circ$F, in 5 sentence templates & 8 \\
+\midrule
+Formality (control) & 1000 & human rating & 8 \\
+Sentence length (control) & 5000 & word count & 8 \\
+\bottomrule
+\end{tabular}
+\vspace{8pt}
+\begin{itemize}
+  \item Model: Llama-3.1-8B (Grattafiori et al., 2024), layer 19, last token
+  \item Small, matched dictionaries: 16 to 48 atoms
+\end{itemize}
+\end{frame}
+\note{The last two sets need over a hundred principal components to explain 90 percent of the variation, so they act as controls. Geography needs 70, but is low-dimensional locally.}
+
+\begin{frame}{Making the comparison fair}
+\small
+\begin{block}{Same budget}
+Same active dimensions and matched dictionary sizes; at most 4 settings each, picked on validation data; scored once on test data.
+\end{block}
+\begin{block}{Same score: FVE (fraction of variance explained)}
+\[\mathrm{FVE}=1-\frac{\sum_x\lVert x-\hat{x}\rVert^2}{\sum_x\lVert x-\mu\rVert^2}\]
+1 = perfect, 0 = only the average. The training mean $\mu$ is used for all methods.
+\end{block}
+\begin{block}{Fixed win rule (5 seeds, in pairs)}
+\textbf{Win:} average gap above 2 standard deviations, same sign in all seeds. Otherwise: \textbf{tie}.
+\end{block}
+\end{frame}
+\note{x is the true activation and x-hat is the rebuilt one. Why the centre matters: measuring BSF around its own bias raised one early score from 0.540 to 0.947. The win rule is cautious, but it is not a formal significance test.}

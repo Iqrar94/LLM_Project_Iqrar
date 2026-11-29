@@ -1,0 +1,108 @@
+\section{Steering and causal tests}
+
+\begin{frame}{How we test cause and effect}
+\small
+\begin{block}{Two tasks (only prompts the model already answers correctly)}
+\textbf{Days:} \enquote{\ldots on Monday, so tomorrow will be} $\rightarrow$ next day\\
+\textbf{Colors:} \enquote{The hex code \#xxxxxx is for the color} $\rightarrow$ colour word
+\end{block}
+\begin{block}{Two tests}
+\textbf{Patching:} move a wrong run towards the correct run. How much of the answer returns?\\
+\textbf{Steering:} push one class towards another. Does the model give the new answer?
+\end{block}
+\begin{block}{Which units? (8 atoms for Days, 9 for Colors)}
+Picked by \textbf{rebuilding} quality, or by \textbf{causal effect} on 12 training prompts.
+\end{block}
+\end{frame}
+\note{Reading information is not the same as using it. So we change the activation and check whether the answer changes. The chosen units are called the support.}
+
+\begin{frame}{Two ways to make the edit}
+\small
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{A. Code edit (method's own way)}
+\begin{itemize}
+  \item Compare the method's \textbf{own codes} for the two inputs
+  \item Turn that difference back into an activation change
+  \item Depends on the encoder
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{B. Projection edit (same for both)}
+\begin{itemize}
+  \item Take the \textbf{true} activation difference
+  \item Keep only the part inside the chosen units' space
+  \item Does not depend on the encoder
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\vspace{8pt}
+\begin{itemize}
+  \item A and B are nearly the same for BSF and exactly the same for PCA
+  \item For the SAE they can be very different
+\end{itemize}
+\take{B asks only: do the chosen directions contain what the model reads?}
+\end{frame}
+\note{SAE codes pass through ReLU, and SAE directions are not at right angles.}
+
+\begin{frame}{Result 5: BSF's lead depends on the edit}
+\small
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{A. Code edit}
+\centering\vspace{6pt}{\Huge\textbf{9 / 7 / 0}}\\[2pt] BSF wins / ties / losses
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{B. Projection edit}
+\centering\vspace{6pt}{\Huge\textbf{4 / 10 / 2}}\\[2pt] BSF wins / ties / losses
+\end{block}
+\end{column}
+\end{columns}
+\vspace{10pt}
+\begin{itemize}
+  \item The 4 remaining wins are small ($+.04$ to $+.06$), all on base Colors models
+  \item The 2 losses are on base Days, with units picked by rebuilding
+  \item The SAE's average score rose in \textbf{all 16 settings} with the projection edit
+  \item PCA does as well as BSF, or better, in all settings but one
+\end{itemize}
+\take{Much of the apparent BSF advantage came from how the edit was made.}
+\end{frame}
+\note{There are 16 comparisons: two tasks, two model versions, two ways of choosing units and two tests. I added the projection edit after seeing the code-edit results, with the same units and prompts. This is the most important finding.}
+
+\begin{frame}{Same units, different edit}
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig_causal.pdf}
+\small
+\begin{itemize}
+  \item Recovery: 0 = no effect, 1 = answer fully restored
+  \item Base Colors, same 9 SAE features: \textbf{.23} (code edit) $\rightarrow$ \textbf{.43} (projection)
+\end{itemize}
+\take{Changing the edit helps the SAE a lot, and barely moves BSF.}
+\end{frame}
+\note{Filled bars are the code edit and striped bars the projection edit. A random choice of directions reaches about 0.22.}
+
+\begin{frame}{Why BSF failed on Days}
+\small
+\begin{itemize}
+  \item The chosen blocks did \textbf{not line up} with the day-of-week directions
+  \item A bigger BSF made it worse: capture fell from .71 to .46
+  \item Fix: start BSF from the top principal directions (\textbf{PCA start})
+\end{itemize}
+\vspace{4pt}
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Units picked by rebuilding} & \textbf{Concept capture} & \textbf{Patching} & \textbf{Steering} \\
+\midrule
+BSF, base & .68 & .41 & .34 \\
+BSF with PCA start & \textbf{.95} & \textbf{.60} & \textbf{.79} \\
+SAE, base (code edit) & .89 & .48 & .52 \\
+SAE, base (projection edit) & .89 & .55 & .67 \\
+\bottomrule
+\end{tabular}
+\take{The PCA start repairs the blocks, but under the projection edit BSF only ties the SAE.}
+\end{frame}
+\note{Concept capture is the share of the day-of-week directions that lies inside the chosen units. I found this fix by studying Days, so Days is not an independent test of it.}

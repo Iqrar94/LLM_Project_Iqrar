@@ -1,0 +1,75 @@
+\section{Introduction}
+
+\begin{frame}{Motivation: concepts can have shapes}
+\begin{itemize}
+  \item A language model turns each word piece into a long list of numbers, called an \textbf{activation}
+  \item Many tools assume \textbf{one concept = one direction} (a straight line)
+  \item Some concepts are not straight lines: days of the week form a \textbf{circle} (Engels et al., 2025)
+  \item Such a smooth, possibly curved shape is called a \textbf{concept manifold} (Modell et al., 2025)
+  \item If a tool breaks a circle into many separate pieces, it is harder to understand and to control (Bhalla et al., 2026)
+\end{itemize}
+\take{Idea to test: let one unit hold several directions, so it can hold the whole shape.}
+\end{frame}
+\note{A common tool assumes each concept is one direction. Earlier work shows that days of the week form a circle. A circle needs at least two directions together. A manifold is a smooth shape formed by the activations.}
+
+\begin{frame}{Research questions}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}@{}}
+\toprule
+\textbf{Question} & \textbf{What we check (test name)} \\
+\midrule
+Can it rebuild the activation? & How much of the data is recovered (\alert{reconstruction}) \\
+Can a few fixed units hold the concept? & Same small set of units for every input (\alert{compactness}) \\
+Do the units work on new sentences? & Same units stay active in unseen contexts (\alert{stability}) \\
+Can we steer the model with them? & Edit the units and watch the answer (\alert{causal tests}) \\
+\bottomrule
+\end{tabular}
+\take{Main comparison: blocks (BSF) against single directions (SAE), under equal conditions.}
+\end{frame}
+\note{These four questions are tested separately, because a method can be good at one and weak at another.}
+
+\begin{frame}{Key terms in simple words}
+\small
+\begin{tabular}{@{}lp{0.74\textwidth}@{}}
+\toprule
+\textbf{Term} & \textbf{Simple meaning} \\
+\midrule
+Activation & The numbers the model computes for a token; here 4096 numbers \\
+Dictionary & The collection of units a method learns \\
+Atom & One direction in the dictionary; a block of size 3 has 3 atoms \\
+Sparse & Only a few units are switched on for each input \\
+Support & A fixed, chosen set of units used for a test \\
+PCA & A classic linear method that finds the directions with the most variation \\
+Seed & A random starting point; runs are repeated with five seeds \\
+\bottomrule
+\end{tabular}
+\end{frame}
+\note{An atom is one dimension of a dictionary. So nine atoms means nine SAE features, or three BSF blocks of size three.}
+
+\begin{frame}{Two ways to break down activations}
+\small
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Sparse autoencoder (SAE)}
+\begin{itemize}
+  \item Each unit (\textbf{feature}) is one direction
+  \item One number per feature, zero or positive (ReLU)
+  \item \textbf{TopK:} only the $k$ strongest features stay on
+  \item One circle may be spread over many features
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Block-sparse featurizer (BSF)}
+\begin{itemize}
+  \item Each unit (\textbf{block}) is a small subspace of 2 or 3 directions
+  \item Numbers can be positive or negative
+  \item A whole block is switched on or off together
+  \item One block can hold a circle or a surface
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\take{Both methods use the same number of active dimensions, $k$.}
+\end{frame}
+\note{An SAE uses ReLU, which sets negative values to zero, and keeps the k largest (Gao et al., 2024). A BSF block keeps signed numbers, so a block of size two can describe an angle on a circle. A Grassmannian BSF (Fel et al., 2026) keeps the directions inside each block at right angles.}
